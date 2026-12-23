@@ -5,6 +5,68 @@ app_description = "Enterprise IT Service Desk & Expense Reimbursement Hub"
 app_email = "anshshah2534@gmail.com"
 app_license = "mit"
 
+
+
+fixtures = [
+    {
+        "dt": "Role",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "Ops Employee",
+                    "Support Agent",
+                    "Department Manager",
+                    "Finance Reviewer",
+                    "Accounts Payable",
+                    "Ops Admin",
+                ],
+            ]
+        ],
+    }
+]
+scheduler_events = {
+	"cron": {
+		"*/15 * * * *": [
+			"desk_flow.tasks.check_sla_breaches",
+		],
+	},
+}
+fixtures = [
+	{
+		"dt": "Role",
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"Ops Employee",
+					"Support Agent",
+					"Department Manager",
+					"Finance Reviewer",
+					"Accounts Payable",
+					"Ops Admin",
+				],
+			]
+		],
+	},
+	{
+		"dt": "Workflow",
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"Service Ticket Workflow",
+					"Expense Claim Workflow",
+				],
+			]
+		],
+	},
+	"Workflow State",
+	"Workflow Action Master",
+]
 # Apps
 # ------------------
 
